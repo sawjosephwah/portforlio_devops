@@ -63,7 +63,7 @@
       aria-hidden="true"
     ></div>
 
-    <!-- Mobile Slide-From-Left Navigation Drawer -->
+   <!-- Mobile Slide-From-Left Navigation Drawer -->
     <aside
       id="mobile-drawer"
       class="fixed top-0 left-0 z-50 h-full w-64 bg-white dark:bg-neutral-900 border-r border-gray-100 dark:border-neutral-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col justify-between p-6"
@@ -157,49 +157,8 @@
         </nav>
       </div>
 
-      <!-- Drawer Footer: Theme Toggle + CTA -->
-      <div
-        class="pt-6 border-t border-gray-100 dark:border-neutral-800 space-y-3"
-      >
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="Toggle dark mode"
-          class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-ink dark:text-neutral-200 bg-gray-50 dark:bg-neutral-800 hover:bg-gray-100 dark:hover:bg-neutral-700 rounded-md transition-colors"
-        >
-          <span data-theme-label>Dark Mode</span>
-          <!-- Sun icon (shown in dark mode) -->
-          <svg
-            data-icon-sun
-            class="w-4 h-4 hidden"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            />
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg
-            data-icon-moon
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </svg>
-        </button>
-
+      <!-- Drawer Footer CTA -->
+      <div class="pt-6 border-t border-gray-100 dark:border-neutral-800">
         <a
           href="#resume"
           class="mobile-nav-link block w-full text-center px-4 py-2 text-xs font-medium text-white dark:text-neutral-950 bg-ink dark:bg-white rounded-md hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors"
@@ -219,8 +178,8 @@
         <div
           class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between py-5 sm:py-6 md:py-7"
         >
+          <!-- Left: Hamburger (Mobile) + Logo -->
           <div class="flex items-center gap-3">
-            <!-- Mobile Hamburger Button -->
             <button
               id="open-menu-btn"
               type="button"
@@ -244,7 +203,6 @@
               </svg>
             </button>
 
-            <!-- Logo -->
             <a
               href="#hero"
               aria-label="Saw Joseph Wah Home"
@@ -277,11 +235,11 @@
             </a>
           </div>
 
-          <!-- Tablet & Desktop Horizontal Nav -->
-          <div class="hidden md:flex items-center gap-7 text-sm">
+          <!-- Right: Desktop Nav Links + Theme Toggle (Visible on Mobile & Desktop) -->
+          <div class="flex items-center gap-7 text-sm">
             <nav
               aria-label="Primary Navigation"
-              class="flex items-center gap-7"
+              class="hidden md:flex items-center gap-7"
             >
               <a
                 href="#about"
@@ -313,18 +271,18 @@
               </a>
             </nav>
 
-            <!-- Desktop Theme Toggle Button -->
+            <!-- Theme Toggle Button (Always visible on both mobile and desktop) -->
             <button
               type="button"
               data-theme-toggle
               aria-label="Toggle dark mode"
               title="Toggle dark mode"
-              class="p-2 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
+              class="p-2 -mr-2 md:mr-0 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
             >
               <!-- Sun icon (shown in dark mode) -->
               <svg
                 data-icon-sun
-                class="w-4 h-4 hidden"
+                class="w-5 h-5 md:w-4 md:h-4 hidden"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
@@ -339,7 +297,7 @@
               <!-- Moon icon (shown in light mode) -->
               <svg
                 data-icon-moon
-                class="w-4 h-4"
+                class="w-5 h-5 md:w-4 md:h-4"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
