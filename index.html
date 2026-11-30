@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saw Joseph Wah — DevOps & Cloud Portfolio</title>
 
+    <!-- Prevent flash of wrong theme before paint -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (_) {}
+      })();
+    </script>
+
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +34,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: "class",
         theme: {
           extend: {
             fontFamily: {
@@ -31,34 +49,35 @@
         },
       };
     </script>
-    <!-- <script src="script.js"></script> -->
   </head>
-  <body class="bg-white text-ink font-sans antialiased">
+  <body
+    class="bg-white dark:bg-neutral-950 text-ink dark:text-neutral-100 font-sans antialiased transition-colors duration-200"
+  >
     <!-- Top Accent Bar -->
     <div class="h-1 w-full bg-accent"></div>
 
     <!-- Mobile Drawer Backdrop -->
     <div
       id="drawer-backdrop"
-      class="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+      class="fixed inset-0 z-40 bg-black/30 dark:bg-black/60 backdrop-blur-[1px] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
       aria-hidden="true"
     ></div>
 
     <!-- Mobile Slide-From-Left Navigation Drawer -->
     <aside
       id="mobile-drawer"
-      class="fixed top-0 left-0 z-50 h-full w-64 bg-white border-r border-gray-100 shadow-xl transform -translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col justify-between p-6"
+      class="fixed top-0 left-0 z-50 h-full w-64 bg-white dark:bg-neutral-900 border-r border-gray-100 dark:border-neutral-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col justify-between p-6"
       aria-label="Mobile Navigation"
       aria-hidden="true"
     >
       <div>
         <!-- Drawer Header -->
         <div
-          class="flex items-center justify-between pb-6 border-b border-gray-100"
+          class="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-neutral-800"
         >
           <a
             href="#"
-            class="inline-flex items-center gap-2.5 text-sm font-medium text-ink mobile-nav-link"
+            class="inline-flex items-center gap-2.5 text-sm font-medium text-ink dark:text-neutral-100 mobile-nav-link"
           >
             <svg
               width="26"
@@ -73,7 +92,7 @@
                 width="26"
                 height="26"
                 rx="7"
-                stroke="#22252A"
+                class="stroke-ink dark:stroke-neutral-100"
                 stroke-width="2"
               />
               <path
@@ -91,7 +110,7 @@
             id="close-menu-btn"
             type="button"
             aria-label="Close navigation menu"
-            class="p-1.5 rounded-md text-muted hover:text-ink hover:bg-gray-100 transition-colors"
+            class="p-1.5 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
           >
             <svg
               class="w-5 h-5"
@@ -113,36 +132,75 @@
         <nav class="flex flex-col gap-1 mt-6 text-sm">
           <a
             href="#about"
-            class="mobile-nav-link px-3 py-2.5 rounded-md font-medium text-ink bg-gray-50"
+            class="mobile-nav-link px-3 py-2.5 rounded-md font-medium text-ink dark:text-neutral-100 bg-gray-50 dark:bg-neutral-800"
           >
             About
           </a>
           <a
             href="#skills"
-            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted hover:text-ink hover:bg-gray-50 transition-colors"
+            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-50 dark:hover:bg-neutral-800 transition-colors"
           >
             Skills
           </a>
           <a
             href="#resume"
-            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted hover:text-ink hover:bg-gray-50 transition-colors"
+            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-50 dark:hover:bg-neutral-800 transition-colors"
           >
             Resume
           </a>
           <a
             href="#contact"
-            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted hover:text-ink hover:bg-gray-50 transition-colors"
+            class="mobile-nav-link px-3 py-2.5 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-50 dark:hover:bg-neutral-800 transition-colors"
           >
             Contact
           </a>
         </nav>
       </div>
 
-      <!-- Drawer Footer CTA -->
-      <div class="pt-6 border-t border-gray-100">
+      <!-- Drawer Footer: Theme Toggle + CTA -->
+      <div class="pt-6 border-t border-gray-100 dark:border-neutral-800 space-y-3">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle dark mode"
+          class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-ink dark:text-neutral-200 bg-gray-50 dark:bg-neutral-800 hover:bg-gray-100 dark:hover:bg-neutral-700 rounded-md transition-colors"
+        >
+          <span data-theme-label>Dark Mode</span>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg
+            data-icon-sun
+            class="w-4 h-4 hidden"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg
+            data-icon-moon
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+        </button>
+
         <a
           href="#resume"
-          class="mobile-nav-link block w-full text-center px-4 py-2 text-xs font-medium text-white bg-ink rounded-md hover:bg-neutral-700 transition-colors"
+          class="mobile-nav-link block w-full text-center px-4 py-2 text-xs font-medium text-white dark:text-neutral-950 bg-ink dark:bg-white rounded-md hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors"
         >
           View Resume
         </a>
@@ -154,7 +212,7 @@
       <!-- Sticky Top Header / Navigation -->
       <header
         id="site-header"
-        class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm border-b border-transparent transition-colors duration-200"
+        class="sticky top-0 z-30 w-full bg-white/95 dark:bg-neutral-950/95 backdrop-blur-sm border-b border-transparent transition-colors duration-200"
       >
         <div
           class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between py-5 sm:py-6 md:py-7"
@@ -167,7 +225,7 @@
               aria-label="Open navigation menu"
               aria-expanded="false"
               aria-controls="mobile-drawer"
-              class="md:hidden p-2 -ml-2 rounded-md text-ink hover:bg-gray-100 transition-colors"
+              class="md:hidden p-2 -ml-2 rounded-md text-ink dark:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
             >
               <svg
                 class="w-5 h-5"
@@ -203,7 +261,7 @@
                   width="26"
                   height="26"
                   rx="7"
-                  stroke="#22252A"
+                  class="stroke-ink dark:stroke-neutral-100"
                   stroke-width="2"
                 />
                 <path
@@ -218,39 +276,78 @@
           </div>
 
           <!-- Tablet & Desktop Horizontal Nav -->
-          <nav
-            aria-label="Primary Navigation"
-            class="hidden md:flex items-center gap-7 text-sm"
-          >
-            <a
-              href="#about"
-              data-section="about"
-              class="desktop-section-link relative pb-1 text-muted hover:text-ink transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
+          <div class="hidden md:flex items-center gap-7 text-sm">
+            <nav aria-label="Primary Navigation" class="flex items-center gap-7">
+              <a
+                href="#about"
+                data-section="about"
+                class="desktop-section-link relative pb-1 text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink dark:after:bg-neutral-100 after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
+              >
+                About
+              </a>
+              <a
+                href="#skills"
+                data-section="skills"
+                class="desktop-section-link relative pb-1 text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink dark:after:bg-neutral-100 after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
+              >
+                Skills
+              </a>
+              <a
+                href="#resume"
+                data-section="resume"
+                class="desktop-section-link relative pb-1 text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink dark:after:bg-neutral-100 after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
+              >
+                Resume
+              </a>
+              <a
+                href="#contact"
+                data-section="contact"
+                class="desktop-section-link relative pb-1 text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink dark:after:bg-neutral-100 after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
+              >
+                Contact
+              </a>
+            </nav>
+
+            <!-- Desktop Theme Toggle Button -->
+            <button
+              type="button"
+              data-theme-toggle
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+              class="p-2 rounded-md text-muted dark:text-neutral-400 hover:text-ink dark:hover:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
             >
-              About
-            </a>
-            <a
-              href="#skills"
-              data-section="skills"
-              class="desktop-section-link relative pb-1 text-muted hover:text-ink transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
-            >
-              Skills
-            </a>
-            <a
-              href="#resume"
-              data-section="resume"
-              class="desktop-section-link relative pb-1 text-muted hover:text-ink transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
-            >
-              Resume
-            </a>
-            <a
-              href="#contact"
-              data-section="contact"
-              class="desktop-section-link relative pb-1 text-muted hover:text-ink transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-ink after:scale-x-0 after:origin-left after:transition-transform after:duration-200"
-            >
-              Contact
-            </a>
-          </nav>
+              <!-- Sun icon (shown in dark mode) -->
+              <svg
+                data-icon-sun
+                class="w-4 h-4 hidden"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+              <!-- Moon icon (shown in light mode) -->
+              <svg
+                data-icon-moon
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -264,29 +361,29 @@
           <div class="w-full md:max-w-lg lg:max-w-xl">
             <h1 class="mb-4 sm:mb-5">
               <span
-                class="block text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-ink"
+                class="block text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-ink dark:text-neutral-100"
               >
                 Saw Joseph Wah
               </span>
               <span
-                class="block mt-2 sm:mt-2.5 text-sm sm:text-base lg:text-lg font-light tracking-normal leading-snug text-muted"
+                class="block mt-2 sm:mt-2.5 text-sm sm:text-base lg:text-lg font-light tracking-normal leading-snug text-muted dark:text-neutral-400"
               >
                 B.Tech ICT Student (Year 3) &amp;
-                <span class="font-medium text-ink/90"
+                <span class="font-medium text-ink/90 dark:text-neutral-200"
                   >Aspiring DevOps &amp; Cloud Engineer</span
                 >
               </span>
             </h1>
 
             <p
-              class="text-xs sm:text-sm leading-relaxed text-muted mb-6 sm:mb-7 max-w-lg"
+              class="text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 mb-6 sm:mb-7 max-w-lg"
             >
               I design and build automated cloud infrastructure, Kubernetes
               workflows, and reliable deployment pipelines. Currently studying
               Information and Communication Technology at
               <a
                 href="#about"
-                class="text-ink border-b border-slate-300 hover:border-ink transition-colors"
+                class="text-ink dark:text-neutral-200 border-b border-slate-300 dark:border-neutral-600 hover:border-ink dark:hover:border-neutral-200 transition-colors"
               >
                 British International College, Krirk University</a
               >.
@@ -295,13 +392,13 @@
             <div class="flex flex-wrap items-center gap-3">
               <a
                 href="#resume"
-                class="inline-block px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink border border-ink rounded-md hover:bg-neutral-700 hover:border-neutral-700 transition-colors"
+                class="inline-block px-4 py-2 text-xs sm:text-sm font-medium text-white dark:text-neutral-950 bg-ink dark:bg-white border border-ink dark:border-white rounded-md hover:bg-neutral-700 hover:border-neutral-700 dark:hover:bg-neutral-200 dark:hover:border-neutral-200 transition-colors"
               >
                 View Resume
               </a>
               <a
                 href="#contact"
-                class="inline-block px-4 py-2 text-xs sm:text-sm font-medium text-ink bg-transparent border border-gray-200 rounded-md hover:border-ink transition-colors"
+                class="inline-block px-4 py-2 text-xs sm:text-sm font-medium text-ink dark:text-neutral-200 bg-transparent border border-gray-200 dark:border-neutral-700 rounded-md hover:border-ink dark:hover:border-neutral-400 transition-colors"
               >
                 Contact Me
               </a>
@@ -316,7 +413,7 @@
             <!-- <img
               src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
               alt="Portrait of Saw Joseph Wah"
-              class="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-60 lg:h-60 object-cover rounded-full border border-gray-200 shadow-sm"
+              class="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-60 lg:h-60 object-cover rounded-full border border-gray-200 dark:border-neutral-800 shadow-sm"
             /> -->
           </div>
         </section>
@@ -324,7 +421,7 @@
         <!-- About Section -->
         <section
           id="about"
-          class="py-16 sm:py-20 md:py-24 border-t border-gray-100"
+          class="py-16 sm:py-20 md:py-24 border-t border-gray-100 dark:border-neutral-800"
         >
           <div
             class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start"
@@ -332,7 +429,7 @@
             <!-- Left Label -->
             <div class="md:col-span-4">
               <h2
-                class="text-xs font-medium uppercase tracking-widest text-muted"
+                class="text-xs font-medium uppercase tracking-widest text-muted dark:text-neutral-400"
               >
                 About
               </h2>
@@ -340,10 +437,10 @@
 
             <!-- Right Content -->
             <div
-              class="md:col-span-8 space-y-4 text-xs sm:text-sm leading-relaxed text-muted max-w-2xl"
+              class="md:col-span-8 space-y-4 text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 max-w-2xl"
             >
               <p
-                class="text-ink font-normal text-sm sm:text-base leading-relaxed"
+                class="text-ink dark:text-neutral-100 font-normal text-sm sm:text-base leading-relaxed"
               >
                 I am a third-year B.Tech ICT student at British International
                 College, Krirk University, based in Bangkok, specializing in
@@ -370,7 +467,7 @@
         <!-- Skills Section (Centered on mobile, left-aligned on md+) -->
         <section
           id="skills"
-          class="py-16 sm:py-20 md:py-24 border-t border-gray-100 text-center md:text-left"
+          class="py-16 sm:py-20 md:py-24 border-t border-gray-100 dark:border-neutral-800 text-center md:text-left"
         >
           <div
             class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start"
@@ -378,7 +475,7 @@
             <!-- Left Label -->
             <div class="md:col-span-4">
               <h2
-                class="text-xs font-medium uppercase tracking-widest text-muted"
+                class="text-xs font-medium uppercase tracking-widest text-muted dark:text-neutral-400"
               >
                 Skills
               </h2>
@@ -390,10 +487,10 @@
             >
               <!-- Category 1 -->
               <div>
-                <h3 class="text-sm font-medium text-ink mb-3">
+                <h3 class="text-sm font-medium text-ink dark:text-neutral-100 mb-3">
                   Cloud &amp; GitOps
                 </h3>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+                <ul class="space-y-1.5 text-xs sm:text-sm text-muted dark:text-neutral-400">
                   <li>AWS</li>
                   <li>GitHub Actions, Argo CD</li>
                 </ul>
@@ -401,10 +498,10 @@
 
               <!-- Category 2 -->
               <div>
-                <h3 class="text-sm font-medium text-ink mb-3">
+                <h3 class="text-sm font-medium text-ink dark:text-neutral-100 mb-3">
                   Containers &amp; Orchestration
                 </h3>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+                <ul class="space-y-1.5 text-xs sm:text-sm text-muted dark:text-neutral-400">
                   <li>Docker, Docker Compose</li>
                   <li>Kubernetes</li>
                   <li>Ingress, Gateway API</li>
@@ -413,10 +510,10 @@
 
               <!-- Category 3 -->
               <div>
-                <h3 class="text-sm font-medium text-ink mb-3">
+                <h3 class="text-sm font-medium text-ink dark:text-neutral-100 mb-3">
                   Backend &amp; Databases
                 </h3>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+                <ul class="space-y-1.5 text-xs sm:text-sm text-muted dark:text-neutral-400">
                   <li>Node.js, Express</li>
                   <li>PostgreSQL, MySQL</li>
                 </ul>
@@ -424,10 +521,10 @@
 
               <!-- Category 4 -->
               <div>
-                <h3 class="text-sm font-medium text-ink mb-3">
+                <h3 class="text-sm font-medium text-ink dark:text-neutral-100 mb-3">
                   Systems &amp; Workflow
                 </h3>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+                <ul class="space-y-1.5 text-xs sm:text-sm text-muted dark:text-neutral-400">
                   <li>Linux</li>
                   <li>Git</li>
                 </ul>
@@ -439,7 +536,7 @@
         <!-- Resume Section -->
         <section
           id="resume"
-          class="py-16 sm:py-20 md:py-24 border-t border-gray-100"
+          class="py-16 sm:py-20 md:py-24 border-t border-gray-100 dark:border-neutral-800"
         >
           <div
             class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start"
@@ -447,7 +544,7 @@
             <!-- Left Label -->
             <div class="md:col-span-4">
               <h2
-                class="text-xs font-medium uppercase tracking-widest text-muted"
+                class="text-xs font-medium uppercase tracking-widest text-muted dark:text-neutral-400"
               >
                 Resume
               </h2>
@@ -457,10 +554,10 @@
             <div class="md:col-span-8 space-y-8 max-w-2xl">
               <!-- Summary + Download Button -->
               <div
-                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-gray-100"
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-gray-100 dark:border-neutral-800"
               >
                 <p
-                  class="text-xs sm:text-sm leading-relaxed text-muted max-w-md"
+                  class="text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 max-w-md"
                 >
                   Overview of my academic background, DevOps labs, and software
                   engineering experience.
@@ -470,7 +567,7 @@
                 <a
                   href="assets/Saw-Joseph-Wah-Resume.pdf"
                   download
-                  class="inline-flex items-center justify-center gap-2 shrink-0 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink border border-ink rounded-md hover:bg-neutral-700 hover:border-neutral-700 transition-colors"
+                  class="inline-flex items-center justify-center gap-2 shrink-0 px-4 py-2 text-xs sm:text-sm font-medium text-white dark:text-neutral-950 bg-ink dark:bg-white border border-ink dark:border-white rounded-md hover:bg-neutral-700 hover:border-neutral-700 dark:hover:bg-neutral-200 dark:hover:border-neutral-200 transition-colors"
                 >
                   <svg
                     class="w-4 h-4"
@@ -492,7 +589,7 @@
               <!-- Education -->
               <div>
                 <h3
-                  class="text-xs font-medium uppercase tracking-wider text-muted mb-4"
+                  class="text-xs font-medium uppercase tracking-wider text-muted dark:text-neutral-400 mb-4"
                 >
                   Education
                 </h3>
@@ -500,12 +597,12 @@
                   <div
                     class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
                   >
-                    <h4 class="text-sm font-medium text-ink">
+                    <h4 class="text-sm font-medium text-ink dark:text-neutral-100">
                       B.Tech in Information and Communication Technology
                     </h4>
-                    <span class="text-xs text-muted">Year 3 (Present)</span>
+                    <span class="text-xs text-muted dark:text-neutral-400">Year 3 (Present)</span>
                   </div>
-                  <p class="text-xs sm:text-sm text-muted mt-1">
+                  <p class="text-xs sm:text-sm text-muted dark:text-neutral-400 mt-1">
                     British International College, Krirk University — Bangkok,
                     Thailand
                   </p>
@@ -515,7 +612,7 @@
               <!-- Experience & Technical Focus -->
               <div>
                 <h3
-                  class="text-xs font-medium uppercase tracking-wider text-muted mb-4"
+                  class="text-xs font-medium uppercase tracking-wider text-muted dark:text-neutral-400 mb-4"
                 >
                   Experience &amp; Focus
                 </h3>
@@ -524,13 +621,13 @@
                     <div
                       class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
                     >
-                      <h4 class="text-sm font-medium text-ink">
+                      <h4 class="text-sm font-medium text-ink dark:text-neutral-100">
                         DevOps &amp; Cloud Infrastructure Labs
                       </h4>
-                      <span class="text-xs text-muted">Current Focus</span>
+                      <span class="text-xs text-muted dark:text-neutral-400">Current Focus</span>
                     </div>
                     <p
-                      class="text-xs sm:text-sm leading-relaxed text-muted mt-1"
+                      class="text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 mt-1"
                     >
                       Designing and operating containerized workloads on
                       Kubernetes and AWS, automating CI/CD and GitOps pipelines
@@ -543,13 +640,13 @@
                     <div
                       class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
                     >
-                      <h4 class="text-sm font-medium text-ink">
+                      <h4 class="text-sm font-medium text-ink dark:text-neutral-100">
                         Web &amp; Backend Developer
                       </h4>
-                      <span class="text-xs text-muted">2022 – 2024</span>
+                      <span class="text-xs text-muted dark:text-neutral-400">2022 – 2024</span>
                     </div>
                     <p
-                      class="text-xs sm:text-sm leading-relaxed text-muted mt-1"
+                      class="text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 mt-1"
                     >
                       Built REST APIs, backend services, and relational database
                       schemas using Node.js, Express, PostgreSQL, and MySQL.
@@ -564,7 +661,7 @@
         <!-- Contact Section -->
         <section
           id="contact"
-          class="py-16 sm:py-20 md:py-24 border-t border-gray-100"
+          class="py-16 sm:py-20 md:py-24 border-t border-gray-100 dark:border-neutral-800"
         >
           <div
             class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start"
@@ -572,7 +669,7 @@
             <!-- Left Label -->
             <div class="md:col-span-4">
               <h2
-                class="text-xs font-medium uppercase tracking-widest text-muted"
+                class="text-xs font-medium uppercase tracking-widest text-muted dark:text-neutral-400"
               >
                 Contact
               </h2>
@@ -581,11 +678,11 @@
             <!-- Right Content -->
             <div class="md:col-span-8 space-y-8 max-w-2xl">
               <div>
-                <h3 class="text-lg sm:text-xl font-medium text-ink mb-2.5">
+                <h3 class="text-lg sm:text-xl font-medium text-ink dark:text-neutral-100 mb-2.5">
                   Get In Touch
                 </h3>
                 <p
-                  class="text-xs sm:text-sm leading-relaxed text-muted max-w-lg"
+                  class="text-xs sm:text-sm leading-relaxed text-muted dark:text-neutral-400 max-w-lg"
                 >
                   I am open to DevOps, cloud, and backend internship
                   opportunities, as well as technical collaborations. Feel free
@@ -595,18 +692,18 @@
 
               <!-- Contact & Social Links -->
               <dl
-                class="divide-y divide-gray-100 border-t border-b border-gray-100 text-xs sm:text-sm"
+                class="divide-y divide-gray-100 dark:divide-neutral-800 border-t border-b border-gray-100 dark:border-neutral-800 text-xs sm:text-sm"
               >
                 <div
                   class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 >
-                  <dt class="text-muted">Email</dt>
+                  <dt class="text-muted dark:text-neutral-400">Email</dt>
                   <dd>
                     <a
                       href="https://mail.google.com/mail/?view=cm&fs=1&to=jojhani97@gmail.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-ink font-medium hover:text-accent transition-colors"
+                      class="text-ink dark:text-neutral-100 font-medium hover:text-accent transition-colors"
                     >
                       jojhani97@gmail.com
                     </a>
@@ -616,13 +713,13 @@
                 <div
                   class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 >
-                  <dt class="text-muted">GitHub</dt>
+                  <dt class="text-muted dark:text-neutral-400">GitHub</dt>
                   <dd>
                     <a
                       href="https://github.com/sawjosephwah"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-ink font-medium hover:text-accent transition-colors"
+                      class="text-ink dark:text-neutral-100 font-medium hover:text-accent transition-colors"
                     >
                       github.com/sawjosephwah
                     </a>
@@ -632,13 +729,13 @@
                 <div
                   class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 >
-                  <dt class="text-muted">LinkedIn</dt>
+                  <dt class="text-muted dark:text-neutral-400">LinkedIn</dt>
                   <dd>
                     <a
                       href="https://www.linkedin.com/in/saw-joseph-wah-448141231/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-ink font-medium hover:text-accent transition-colors"
+                      class="text-ink dark:text-neutral-100 font-medium hover:text-accent transition-colors"
                     >
                       linkedin.com/in/saw-joseph-wah-448141231
                     </a>
@@ -648,8 +745,8 @@
                 <div
                   class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 >
-                  <dt class="text-muted">Location</dt>
-                  <dd class="text-ink">Bangkok, Thailand</dd>
+                  <dt class="text-muted dark:text-neutral-400">Location</dt>
+                  <dd class="text-ink dark:text-neutral-100">Bangkok, Thailand</dd>
                 </div>
               </dl>
             </div>
@@ -658,7 +755,50 @@
       </main>
     </div>
 
-    <!-- Mobile Drawer Toggle Script -->
+    <!-- Theme & Navigation Script -->
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const themeToggles = document.querySelectorAll("[data-theme-toggle]");
+
+        function isDarkMode() {
+          return root.classList.contains("dark");
+        }
+
+        function syncThemeUI() {
+          const dark = isDarkMode();
+          document.querySelectorAll("[data-icon-sun]").forEach((el) => {
+            el.classList.toggle("hidden", !dark);
+          });
+          document.querySelectorAll("[data-icon-moon]").forEach((el) => {
+            el.classList.toggle("hidden", dark);
+          });
+          document.querySelectorAll("[data-theme-label]").forEach((el) => {
+            el.textContent = dark ? "Light Mode" : "Dark Mode";
+          });
+        }
+
+        function setTheme(theme) {
+          if (theme === "dark") {
+            root.classList.add("dark");
+          } else {
+            root.classList.remove("dark");
+          }
+          try {
+            localStorage.setItem("theme", theme);
+          } catch (_) {}
+          syncThemeUI();
+        }
+
+        themeToggles.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setTheme(isDarkMode() ? "light" : "dark");
+          });
+        });
+
+        syncThemeUI();
+      })();
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
